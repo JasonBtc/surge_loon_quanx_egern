@@ -1,0 +1,232 @@
+# Loon 进阶配置 - 此配置文件自动选择网络时延最低的代理节点，无需人工干预，所有过程完全自动化。当连接到配备透明代理的路由器时，Loon 将使用“直连”策略，此时所有流量直接通过你的路由器；在其他网络环境中，Loon 将使用自身的“自动分流”模式访问这些网站，从而避免在已使用透明代理路由器时出现双重代理。
+# Date: 2025-11-08 00:21:37
+# Author: https://t.me/iKeLee
+# 更多插件可前往 https://hub.kelee.one 安装
+
+[General]
+ip-mode=v4-only
+ipv6-vif=off
+dns-server=system
+sni-sniffing=true
+disable-stun=true
+dns-reject-mode=LoopbackIP
+domain-reject-mode=DNS
+udp-fallback-mode=REJECT
+wifi-access-http-port=7222
+wifi-access-socks5-port=7221
+allow-wifi-access=false
+interface-mode=auto
+test-timeout=5
+disconnect-on-policy-change=false
+internet-test-url=http://connectivitycheck.platform.hicloud.com/generate_204
+proxy-test-url=http://www.gstatic.com/generate_204
+resource-parser=https://raw.githubusercontent.com/sub-store-org/Sub-Store/release/sub-store-parser.loon.min.js
+geoip-url=https://geodata.kelee.one/Country-Masaiki.mmdb
+ipasn-url=https://geodata.kelee.one/GeoLite2-ASN-P3TERX.mmdb
+skip-proxy=192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, localhost, *.local, e.crashlynatics.com
+bypass-tun=10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 255.255.255.255/32
+
+[Proxy]
+
+[Remote Proxy]
+
+[Remote Filter]
+香港节点=NameRegex, FilterKey="^(?=.*((?i)🇭🇰|香港|(\b(HK|HKG|Hong)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+台湾节点=NameRegex, FilterKey="^(?=.*((?i)🇹🇼|台湾|(\b(TW|TWN|Tai|Taiwan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+日本节点=NameRegex, FilterKey="^(?=.*((?i)🇯🇵|日本|川日|东京|大阪|泉日|埼玉|(\b(JP|JPN|Japan)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+韩国节点=NameRegex, FilterKey="^(?=.*((?i)🇰🇷|韩国|韓|首尔|(\b(KR|KOR|Korea)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+新国节点=NameRegex, FilterKey="^(?=.*((?i)🇸🇬|新加坡|狮|(\b(SG|SGP|Singapore)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+美国节点=NameRegex, FilterKey="^(?=.*((?i)🇺🇸|美国|波特兰|达拉斯|俄勒冈|凤凰城|费利蒙|硅谷|拉斯维加斯|洛杉矶|圣何塞|圣克拉拉|西雅图|芝加哥|(\b(US|USA|United States)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+英国节点=NameRegex, FilterKey="^(?=.*((?i)🇬🇧|英国|伦敦|(\b(UK|GB|GBR|United Kingdom|Britain|London)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+德国节点=NameRegex, FilterKey="^(?=.*((?i)🇩🇪|德国|法兰克福|(\b(DE|DEU|Germany|Frankfurt)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+法国节点=NameRegex, FilterKey="^(?=.*((?i)🇫🇷|法国|巴黎|(\b(FR|FRA|France|Paris)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+荷兰节点=NameRegex, FilterKey="^(?=.*((?i)🇳🇱|荷兰|阿姆斯特丹|(\b(NL|NLD|Netherlands|Amsterdam)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+俄罗斯节点=NameRegex, FilterKey="^(?=.*((?i)🇷🇺|俄罗斯|俄国|莫斯科|圣彼得堡|(\b(RU|RUS|Russia|Moscow)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+土耳其节点=NameRegex, FilterKey="^(?=.*((?i)🇹🇷|土耳其|伊斯坦布尔|(\b(TR|TUR|Turkey|Istanbul)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+意大利节点=NameRegex, FilterKey="^(?=.*((?i)🇮🇹|意大利|米兰|罗马|(\b(IT|ITA|Italy|Milan|Rome)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+加拿大节点=NameRegex, FilterKey="^(?=.*((?i)🇨🇦|加拿大|多伦多|温哥华|(\b(CA|CAN|Canada|Toronto|Vancouver)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+巴西节点=NameRegex, FilterKey="^(?=.*((?i)🇧🇷|巴西|圣保罗|(\b(BR|BRA|Brazil|Sao Paulo)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+阿根廷节点=NameRegex, FilterKey="^(?=.*((?i)🇦🇷|阿根廷|布宜诺斯艾利斯|(\b(AR|ARG|Argentina)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+澳大利亚节点=NameRegex, FilterKey="^(?=.*((?i)🇦🇺|澳大利亚|澳洲|悉尼|墨尔本|(\b(AU|AUS|Australia|Sydney|Melbourne)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+马来西亚节点=NameRegex, FilterKey="^(?=.*((?i)🇲🇾|马来西亚|马来|吉隆坡|(\b(MY|MYS|Malaysia|Kuala Lumpur)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+泰国节点=NameRegex, FilterKey="^(?=.*((?i)🇹🇭|泰国|曼谷|(\b(TH|THA|Thailand|Bangkok)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+越南节点=NameRegex, FilterKey="^(?=.*((?i)🇻🇳|越南|胡志明|河内|(\b(VN|VNM|Vietnam)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+菲律宾节点=NameRegex, FilterKey="^(?=.*((?i)🇵🇭|菲律宾|马尼拉|(\b(PH|PHL|Philippines|Manila)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+印度节点=NameRegex, FilterKey="^(?=.*((?i)🇮🇳|印度|孟买|班加罗尔|(\b(IN|IND|India|Mumbai)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+印尼节点=NameRegex, FilterKey="^(?=.*((?i)🇮🇩|印尼|印度尼西亚|雅加达|(\b(ID|IDN|Indonesia|Jakarta)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+阿联酋节点=NameRegex, FilterKey="^(?=.*((?i)🇦🇪|阿联酋|迪拜|阿布扎比|(\b(AE|ARE|Dubai|Emirates)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+西班牙节点=NameRegex, FilterKey="^(?=.*((?i)🇪🇸|西班牙|马德里|巴塞罗那|(\b(ES|ESP|Spain|Madrid|Barcelona)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+瑞士节点=NameRegex, FilterKey="^(?=.*((?i)🇨🇭|瑞士|苏黎世|日内瓦|(\b(CH|CHE|Switzerland|Zurich|Geneva)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+墨西哥节点=NameRegex, FilterKey="^(?=.*((?i)🇲🇽|墨西哥|墨西哥城|(\b(MX|MEX|Mexico)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+南非节点=NameRegex, FilterKey="^(?=.*((?i)🇿🇦|南非|约翰内斯堡|开普敦|(\b(ZA|ZAF|South Africa|Johannesburg)(\d+)?\b)))(?!.*((?i)回国|校园|游戏|🎮|(\b(GAME)\b))).*$"
+游戏节点=NameRegex, FilterKey="^(?=.*((?i)游戏|🎮|(\b(GAME)(\d+)?\b)))(?!.*((?i)回国|校园)).*$"
+全球节点=NameRegex, FilterKey="^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$"
+
+[Proxy Group]
+# --------------------------------
+# 场景策略
+香港手动场景=ssid, default=香港手动策略, cellular=香港手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+台湾手动场景=ssid, default=台湾手动策略, cellular=台湾手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+日本手动场景=ssid, default=日本手动策略, cellular=日本手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+韩国手动场景=ssid, default=韩国手动策略, cellular=韩国手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+新国手动场景=ssid, default=新国手动策略, cellular=新国手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+美国手动场景=ssid, default=美国手动策略, cellular=美国手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+英国手动场景=ssid, default=英国手动策略, cellular=英国手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+德国手动场景=ssid, default=德国手动策略, cellular=德国手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+法国手动场景=ssid, default=法国手动策略, cellular=法国手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+荷兰手动场景=ssid, default=荷兰手动策略, cellular=荷兰手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+俄罗斯手动场景=ssid, default=俄罗斯手动策略, cellular=俄罗斯手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+土耳其手动场景=ssid, default=土耳其手动策略, cellular=土耳其手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+意大利手动场景=ssid, default=意大利手动策略, cellular=意大利手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+加拿大手动场景=ssid, default=加拿大手动策略, cellular=加拿大手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+巴西手动场景=ssid, default=巴西手动策略, cellular=巴西手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+阿根廷手动场景=ssid, default=阿根廷手动策略, cellular=阿根廷手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+澳大利亚手动场景=ssid, default=澳大利亚手动策略, cellular=澳大利亚手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+马来西亚手动场景=ssid, default=马来西亚手动策略, cellular=马来西亚手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+泰国手动场景=ssid, default=泰国手动策略, cellular=泰国手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+越南手动场景=ssid, default=越南手动策略, cellular=越南手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+菲律宾手动场景=ssid, default=菲律宾手动策略, cellular=菲律宾手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+印度手动场景=ssid, default=印度手动策略, cellular=印度手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+印尼手动场景=ssid, default=印尼手动策略, cellular=印尼手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+阿联酋手动场景=ssid, default=阿联酋手动策略, cellular=阿联酋手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+西班牙手动场景=ssid, default=西班牙手动策略, cellular=西班牙手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+瑞士手动场景=ssid, default=瑞士手动策略, cellular=瑞士手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+墨西哥手动场景=ssid, default=墨西哥手动策略, cellular=墨西哥手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+南非手动场景=ssid, default=南非手动策略, cellular=南非手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+游戏手动场景=ssid, default=游戏手动策略, cellular=游戏手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+全球手动场景=ssid, default=全球手动策略, cellular=全球手动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+香港自动场景=ssid, default=香港自动策略, cellular=香港自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+台湾自动场景=ssid, default=台湾自动策略, cellular=台湾自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+日本自动场景=ssid, default=日本自动策略, cellular=日本自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+韩国自动场景=ssid, default=韩国自动策略, cellular=韩国自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+新国自动场景=ssid, default=新国自动策略, cellular=新国自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+美国自动场景=ssid, default=美国自动策略, cellular=美国自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+英国自动场景=ssid, default=英国自动策略, cellular=英国自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+德国自动场景=ssid, default=德国自动策略, cellular=德国自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+法国自动场景=ssid, default=法国自动策略, cellular=法国自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+荷兰自动场景=ssid, default=荷兰自动策略, cellular=荷兰自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+俄罗斯自动场景=ssid, default=俄罗斯自动策略, cellular=俄罗斯自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+土耳其自动场景=ssid, default=土耳其自动策略, cellular=土耳其自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+意大利自动场景=ssid, default=意大利自动策略, cellular=意大利自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+加拿大自动场景=ssid, default=加拿大自动策略, cellular=加拿大自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+巴西自动场景=ssid, default=巴西自动策略, cellular=巴西自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+阿根廷自动场景=ssid, default=阿根廷自动策略, cellular=阿根廷自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+澳大利亚自动场景=ssid, default=澳大利亚自动策略, cellular=澳大利亚自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+马来西亚自动场景=ssid, default=马来西亚自动策略, cellular=马来西亚自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+泰国自动场景=ssid, default=泰国自动策略, cellular=泰国自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+越南自动场景=ssid, default=越南自动策略, cellular=越南自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+菲律宾自动场景=ssid, default=菲律宾自动策略, cellular=菲律宾自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+印度自动场景=ssid, default=印度自动策略, cellular=印度自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+印尼自动场景=ssid, default=印尼自动策略, cellular=印尼自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+阿联酋自动场景=ssid, default=阿联酋自动策略, cellular=阿联酋自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+西班牙自动场景=ssid, default=西班牙自动策略, cellular=西班牙自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+瑞士自动场景=ssid, default=瑞士自动策略, cellular=瑞士自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+墨西哥自动场景=ssid, default=墨西哥自动策略, cellular=墨西哥自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+南非自动场景=ssid, default=南非自动策略, cellular=南非自动策略, "PHICOMM_5G"=DIRECT, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SSID.png
+# --------------------------------
+# 地区策略
+香港手动策略=select, 香港节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png
+台湾手动策略=select, 台湾节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
+日本手动策略=select, 日本节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
+韩国手动策略=select, 韩国节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/KR.png
+新国手动策略=select, 新国节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
+美国手动策略=select, 美国节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
+英国手动策略=select, 英国节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/GB.png
+德国手动策略=select, 德国节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/DE.png
+法国手动策略=select, 法国节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/FR.png
+荷兰手动策略=select, 荷兰节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/NL.png
+俄罗斯手动策略=select, 俄罗斯节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/RU.png
+土耳其手动策略=select, 土耳其节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/TR.png
+意大利手动策略=select, 意大利节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/IT.png
+加拿大手动策略=select, 加拿大节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/CA.png
+巴西手动策略=select, 巴西节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/BR.png
+阿根廷手动策略=select, 阿根廷节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/AR.png
+澳大利亚手动策略=select, 澳大利亚节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/AU.png
+马来西亚手动策略=select, 马来西亚节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/MY.png
+泰国手动策略=select, 泰国节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/TH.png
+越南手动策略=select, 越南节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/VN.png
+菲律宾手动策略=select, 菲律宾节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/PH.png
+印度手动策略=select, 印度节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/IN.png
+印尼手动策略=select, 印尼节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/ID.png
+阿联酋手动策略=select, 阿联酋节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/AE.png
+西班牙手动策略=select, 西班牙节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/ES.png
+瑞士手动策略=select, 瑞士节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/CH.png
+墨西哥手动策略=select, 墨西哥节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/MX.png
+南非手动策略=select, 南非节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/ZA.png
+游戏手动策略=select, 游戏节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/GAME.png
+全球手动策略=select, 全球节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+香港自动策略=url-test, 香港节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/HK.png
+台湾自动策略=url-test, 台湾节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/TW.png
+日本自动策略=url-test, 日本节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/JP.png
+韩国自动策略=url-test, 韩国节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/KR.png
+新国自动策略=url-test, 新国节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/SG.png
+美国自动策略=url-test, 美国节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png
+英国自动策略=url-test, 英国节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/GB.png
+德国自动策略=url-test, 德国节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/DE.png
+法国自动策略=url-test, 法国节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/FR.png
+荷兰自动策略=url-test, 荷兰节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/NL.png
+俄罗斯自动策略=url-test, 俄罗斯节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/RU.png
+土耳其自动策略=url-test, 土耳其节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/TR.png
+意大利自动策略=url-test, 意大利节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/IT.png
+加拿大自动策略=url-test, 加拿大节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/CA.png
+巴西自动策略=url-test, 巴西节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/BR.png
+阿根廷自动策略=url-test, 阿根廷节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/AR.png
+澳大利亚自动策略=url-test, 澳大利亚节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/AU.png
+马来西亚自动策略=url-test, 马来西亚节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/MY.png
+泰国自动策略=url-test, 泰国节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/TH.png
+越南自动策略=url-test, 越南节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/VN.png
+菲律宾自动策略=url-test, 菲律宾节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/PH.png
+印度自动策略=url-test, 印度节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/IN.png
+印尼自动策略=url-test, 印尼节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/ID.png
+阿联酋自动策略=url-test, 阿联酋节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/AE.png
+西班牙自动策略=url-test, 西班牙节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/ES.png
+瑞士自动策略=url-test, 瑞士节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/CH.png
+墨西哥自动策略=url-test, 墨西哥节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/MX.png
+南非自动策略=url-test, 南非节点, interval=60, tolerance=50, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/ZA.png
+
+# --------------------------------
+# 兜底策略后备
+兜底后备策略=fallback, 香港自动场景, 台湾自动场景, 日本自动场景, 韩国自动场景, 新国自动场景, 美国自动场景, 英国自动场景, 德国自动场景, 法国自动场景, 荷兰自动场景, 俄罗斯自动场景, 土耳其自动场景, 意大利自动场景, 加拿大自动场景, 巴西自动场景, 阿根廷自动场景, 澳大利亚自动场景, 马来西亚自动场景, 泰国自动场景, 越南自动场景, 菲律宾自动场景, 印度自动场景, 印尼自动场景, 阿联酋自动场景, 西班牙自动场景, 瑞士自动场景, 墨西哥自动场景, 南非自动场景, interval=60, max-timeout=2000, img-url=https://github.com/shindgewongxj/WHATSINStash/raw/main/icon/fallback.png
+
+[Rule]
+# 当配置文件中没有任何有效策略组时，Loon将使用内置的PROXY策略组
+# 当配置文件中存在有效的策略组时，内置的PROXY策略组将不再允许被调用，仅可使用用户配置的策略组
+# 配置文件已自带远程GEOIP, cn, DIRECT规则，请勿在此添加
+# 请勿修改远程CN REGION规则的排序甚至删除
+IP-CIDR, 28.0.0.1/8, DIRECT
+IP-CIDR, 198.18.0.1/16, DIRECT
+IP-CIDR, 198.18.0.0/15, DIRECT
+IP-CIDR6, fc00::/18, DIRECT
+FINAL, 兜底后备策略
+
+[Remote Rule]
+https://kelee.one/Tool/Loon/Lsr/TikTok.lsr, policy=新国手动场景, tag=TikTok, enabled=true
+https://kelee.one/Tool/Loon/Lsr/AI.lsr, policy=美国手动场景, tag=AI, enabled=true
+https://kelee.one/Tool/Loon/Lsr/SpeedtestInternational.lsr, policy=全球手动场景, tag=Speedtest Intl, enabled=true
+https://rule.kelee.one/Loon/Netflix.lsr, policy=新国手动场景, tag=Netflix, enabled=true
+https://kelee.one/Tool/Loon/Lsr/LAN_SPLITTER.lsr, policy=DIRECT, tag=LAN, enabled=true
+https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=CN REGION, enabled=true
+
+[Host]
+ssid: PHICOMM_5G=server: 10.0.0.1
+
+[Rewrite]
+
+[Script]
+
+[Plugin]
+https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx, pin=true, enabled=true
+https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx, pin=true, enabled=true
+https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Prevent_DNS_Leaks.lpx, policy=兜底后备策略, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Node_detection_tool.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/TestFlightRegionUnlock.lpx, policy=DIRECT, enabled=false
+https://kelee.one/Tool/Loon/Lpx/BoxJs.lpx, policy=兜底后备策略, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Sub-Store.lpx, policy=兜底后备策略, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx, policy=兜底后备策略, enabled=true
+
+[Mitm]
+hostname=
+ca-p12=
+ca-passphrase=
+skip-server-cert-verify=false

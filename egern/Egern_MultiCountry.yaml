@@ -1,0 +1,1828 @@
+# Author:https://github.com/Repcz
+# TG:https://t.me/LUCYChannel_1024
+# 最后更新时间: 2026-6-28 20:30
+#
+# Egern Version ≥ v2.20.0(772)
+# 官方文档: https://doc.egernapp.com
+#
+# 以 ';' 或 '#' 或 '//' 开头的配置文件行为注释行
+#
+# ================
+http_port: 6152
+socks_port: 6153
+vif_only: true
+hijack_dns:
+- '*:53'
+geoip_db_url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/Country-without-asn.mmdb
+asn_db_url: https://raw.githubusercontent.com/Loyalsoldier/geoip/release/GeoLite2-ASN.mmdb
+proxy_latency_test_url: http://1.1.1.1/generate_204
+direct_latency_test_url: http://wifi.vivo.com.cn/generate_204
+dns:
+  bootstrap:
+  - system
+  upstreams:
+    Domestic-DNS:
+    - 223.5.5.5
+    - 119.29.29.29
+    Domestic-Encrypted-DNS:
+    - https://dns.alidns.com/dns-query
+    - https://doh.pub/dns-query
+    Foreign-Encrypted-DNS:
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.google/dns-query
+  forward:
+  - proxy_rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Reject.yaml
+      value: REJECT
+      disabled: false
+  - proxy_rule_set:
+      match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/ChinaDomain.yaml
+      value: Domestic-DNS
+      disabled: false
+  - domain_wildcard:
+      match: '*'
+      value: Domestic-Encrypted-DNS
+      disabled: false
+  hosts:
+    dns.google:
+    - 8.8.8.8, 8.8.4.4, 2001:4860:4860::8888, 2001:4860:4860::8844
+    cloudflare-dns.com:
+    - 104.16.249.249, 104.16.248.249, 2606:4700::6810:f8f9, 2606:4700::6810:f9f9
+    dns.alidns.com:
+    - 223.5.5.5, 223.6.6.6, 2400:3200:baba::1, 2400:3200::1
+    doh.pub:
+    - 1.12.12.12, 120.53.53.53
+    dot.pub:
+    - 1.12.12.12, 120.53.53.53
+  proxy_nameservers:
+  - 119.29.29.29
+  - 223.5.5.5
+real_ip_domains:
+- lancache.steamcontent.com
+- '*.msftconnecttest.com'
+- '*.msftncsi.com'
+- '*.srv.nintendo.net'
+- '*.stun.playstation.net'
+- xbox.*.microsoft.com
+- '*.xboxlive.com'
+- '*.logon.battlenet.com.cn'
+- '*.logon.battle.net'
+- stun.l.google.com
+- easy-login.10099.com.cn
+- '*-update.xoyocdn.com'
+- '*.prod.cloud.netflix.com'
+- appboot.netflix.com
+- '*-appboot.netflix.com'
+policy_groups:
+- external:
+    name: Manual
+    type: select
+    urls:
+    - http://your-service-provider
+    hidden: false
+    icon: https://github.com/Repcz/Repcz.github.io/raw/main/docs/egern/Photo/Egern.png
+- select:
+    name: Global
+    policies:
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    - Korea
+    - United Kingdom
+    - Manual
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Global.png
+- select:
+    name: Streaming
+    policies:
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    - Korea
+    - United Kingdom
+    - Manual
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
+- select:
+    name: Microsoft
+    policies:
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    - Korea
+    - United Kingdom
+    - Manual
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Microsoft.png
+- select:
+    name: Google
+    policies:
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    - Korea
+    - United Kingdom
+    - Manual
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Google_Search.png
+- select:
+    name: AI
+    policies:
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    - Korea
+    - United Kingdom
+    - Manual
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
+- select:
+    name: Social
+    policies:
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    - Korea
+    - United Kingdom
+    - Manual
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Twitter.png
+- select:
+    name: Telegram
+    policies:
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    - Korea
+    - United Kingdom
+    - Manual
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png
+- select:
+    name: Game
+    policies:
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    - Korea
+    - United Kingdom
+    - Manual
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Game.png
+- select:
+    name: Emby
+    policies:
+    - Manual
+    flatten: true
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Emby.png
+- select:
+    name: Spotify
+    policies:
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    - Korea
+    - United Kingdom
+    - Manual
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Spotify.png
+- select:
+    name: Crypto
+    policies:
+    - Singapore
+    - HongKong
+    - United States
+    - Japan
+    - Taiwan
+    - Korea
+    - United Kingdom
+    - Manual
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Alpha/Bitcloud.png
+- select:
+    name: Final
+    policies:
+    - HongKong
+    - United States
+    - Singapore
+    - Japan
+    - Taiwan
+    - Korea
+    - United Kingdom
+    - Manual
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Final.png
+- auto_test:
+    name: HongKong
+    policies:
+    - Manual
+    flatten: true
+    filter: (?i)🇭🇰|香港|(\b(HK|Hong)\b)
+    tolerance: 0
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Hong_Kong.png
+- auto_test:
+    name: United States
+    policies:
+    - Manual
+    flatten: true
+    filter: (?i)🇺🇸|美国|洛杉矶|圣何塞|(\b(US|United States)\b)
+    tolerance: 0
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_States.png
+- auto_test:
+    name: Singapore
+    policies:
+    - Manual
+    flatten: true
+    filter: (?i)🇸🇬|新加坡|狮|(\b(SG|Singapore)\b)
+    tolerance: 0
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Singapore.png
+- auto_test:
+    name: Japan
+    policies:
+    - Manual
+    flatten: true
+    filter: (?i)🇯🇵|日本|东京|(\b(JP|Japan)\b)
+    tolerance: 0
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Japan.png
+- auto_test:
+    name: Taiwan
+    policies:
+    - Manual
+    flatten: true
+    filter: (?i)🇨🇳|🇹🇼|台湾|(\b(TW|Tai|Taiwan)\b)
+    tolerance: 0
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/China.png
+- auto_test:
+    name: Korea
+    policies:
+    - Manual
+    flatten: true
+    filter: (?i)🇰🇷|韩国|首尔|(\b(KR|KOR|Korea|Seoul)\b)
+    tolerance: 0
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Korea.png
+- auto_test:
+    name: United Kingdom
+    policies:
+    - Manual
+    flatten: true
+    filter: (?i)🇬🇧|英国|伦敦|(\b(UK|GB|Britain|London)\b)
+    tolerance: 0
+    icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/United_Kingdom.png
+rules:
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Direct.yaml
+    policy: DIRECT
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Reject.yaml
+    policy: REJECT
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/AI.yaml
+    policy: AI
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Telegram.yaml
+    policy: Telegram
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Twitter.yaml
+    policy: Social
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Facebook.yaml
+    policy: Social
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/TikTok.yaml
+    policy: Social
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Game.yaml
+    policy: Game
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Google.yaml
+    policy: Google
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Github.yaml
+    policy: Microsoft
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Microsoft.yaml
+    policy: Microsoft
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Emby.yaml
+    policy: Emby
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Spotify.yaml
+    policy: Spotify
+# ==== Crypto 加密货币/交易所 内联规则（来源 666OS/rules Crypto.txt）====
+- domain:
+    match: bybit-exchange.github.io
+    policy: Crypto
+- domain:
+    match: bybit.ada.support
+    policy: Crypto
+- domain:
+    match: d3r7nsslvs6aaf.cloudfront.net
+    policy: Crypto
+- domain:
+    match: deribit.cdn.prismic.io
+    policy: Crypto
+- domain:
+    match: onekey.zendesk.com
+    policy: Crypto
+- domain:
+    match: straitsx-826709081262441084-b790f87a2ae6fd417434295.freshchat.com
+    policy: Crypto
+- domain:
+    match: venmo.s3.amazonaws.com
+    policy: Crypto
+- domain:
+    match: zftksc.cdn-settings.appsflyersdk.com
+    policy: Crypto
+- domain:
+    match: zftksc.launches.appsflyersdk.com
+    policy: Crypto
+- domain_suffix:
+    match: 1inch.io
+    policy: Crypto
+- domain_suffix:
+    match: aave.com
+    policy: Crypto
+- domain_suffix:
+    match: account-paypal.info
+    policy: Crypto
+- domain_suffix:
+    match: account-paypal.net
+    policy: Crypto
+- domain_suffix:
+    match: account-paypal.org
+    policy: Crypto
+- domain_suffix:
+    match: accountpaypal.com
+    policy: Crypto
+- domain_suffix:
+    match: accountpaypal.net
+    policy: Crypto
+- domain_suffix:
+    match: accountpaypal.org
+    policy: Crypto
+- domain_suffix:
+    match: aicoin.com
+    policy: Crypto
+- domain_suffix:
+    match: anfutong.cn
+    policy: Crypto
+- domain_suffix:
+    match: anfutong.com
+    policy: Crypto
+- domain_suffix:
+    match: anfutong.com.cn
+    policy: Crypto
+- domain_suffix:
+    match: asproex.com
+    policy: Crypto
+- domain_suffix:
+    match: asproexapi.com
+    policy: Crypto
+- domain_suffix:
+    match: backpack.exchange
+    policy: Crypto
+- domain_suffix:
+    match: base.org
+    policy: Crypto
+- domain_suffix:
+    match: beibao.cn
+    policy: Crypto
+- domain_suffix:
+    match: beibao.com
+    policy: Crypto
+- domain_suffix:
+    match: beibao.com.cn
+    policy: Crypto
+- domain_suffix:
+    match: bill-safe.com
+    policy: Crypto
+- domain_suffix:
+    match: billmelater.com
+    policy: Crypto
+- domain_suffix:
+    match: billmelater.info
+    policy: Crypto
+- domain_suffix:
+    match: billmelater.net
+    policy: Crypto
+- domain_suffix:
+    match: binance.cc
+    policy: Crypto
+- domain_suffix:
+    match: binance.charity
+    policy: Crypto
+- domain_suffix:
+    match: binance.cloud
+    policy: Crypto
+- domain_suffix:
+    match: binance.co
+    policy: Crypto
+- domain_suffix:
+    match: binance.com
+    policy: Crypto
+- domain_suffix:
+    match: binance.info
+    policy: Crypto
+- domain_suffix:
+    match: binance.me
+    policy: Crypto
+- domain_suffix:
+    match: binance.net
+    policy: Crypto
+- domain_suffix:
+    match: binance.org
+    policy: Crypto
+- domain_suffix:
+    match: binance.us
+    policy: Crypto
+- domain_suffix:
+    match: binance.vision
+    policy: Crypto
+- domain_suffix:
+    match: binanceapi.com
+    policy: Crypto
+- domain_suffix:
+    match: binancecnt.com
+    policy: Crypto
+- domain_suffix:
+    match: binanceru.net
+    policy: Crypto
+- domain_suffix:
+    match: binancezh.be
+    policy: Crypto
+- domain_suffix:
+    match: binancezh.biz
+    policy: Crypto
+- domain_suffix:
+    match: binancezh.cc
+    policy: Crypto
+- domain_suffix:
+    match: binancezh.co
+    policy: Crypto
+- domain_suffix:
+    match: binancezh.com
+    policy: Crypto
+- domain_suffix:
+    match: binancezh.info
+    policy: Crypto
+- domain_suffix:
+    match: binancezh.ink
+    policy: Crypto
+- domain_suffix:
+    match: binancezh.kim
+    policy: Crypto
+- domain_suffix:
+    match: binancezh.link
+    policy: Crypto
+- domain_suffix:
+    match: binancezh.live
+    policy: Crypto
+- domain_suffix:
+    match: binancezh.mobi
+    policy: Crypto
+- domain_suffix:
+    match: binancezh.net
+    policy: Crypto
+- domain_suffix:
+    match: binancezh.pro
+    policy: Crypto
+- domain_suffix:
+    match: binancezh.sh
+    policy: Crypto
+- domain_suffix:
+    match: binancezh.top
+    policy: Crypto
+- domain_suffix:
+    match: bingx.com
+    policy: Crypto
+- domain_suffix:
+    match: bisq.io
+    policy: Crypto
+- domain_suffix:
+    match: bisq.network
+    policy: Crypto
+- domain_suffix:
+    match: bitbank.cc
+    policy: Crypto
+- domain_suffix:
+    match: bitcoin.org
+    policy: Crypto
+- domain_suffix:
+    match: bitcoincore.org
+    policy: Crypto
+- domain_suffix:
+    match: bitcointalk.org
+    policy: Crypto
+- domain_suffix:
+    match: bitfinex.com
+    policy: Crypto
+- domain_suffix:
+    match: bitflyer.com
+    policy: Crypto
+- domain_suffix:
+    match: bitflyer.jp
+    policy: Crypto
+- domain_suffix:
+    match: bitget.com
+    policy: Crypto
+- domain_suffix:
+    match: bitget.site
+    policy: Crypto
+- domain_suffix:
+    match: bithumb.com
+    policy: Crypto
+- domain_suffix:
+    match: bitlayer.org
+    policy: Crypto
+- domain_suffix:
+    match: bitmex.com
+    policy: Crypto
+- domain_suffix:
+    match: bitquick.co
+    policy: Crypto
+- domain_suffix:
+    match: bitsquare.io
+    policy: Crypto
+- domain_suffix:
+    match: bitstamp.net
+    policy: Crypto
+- domain_suffix:
+    match: bittrex.com
+    policy: Crypto
+- domain_suffix:
+    match: blast.io
+    policy: Crypto
+- domain_suffix:
+    match: blockchain.com
+    policy: Crypto
+- domain_suffix:
+    match: blockfrost.io
+    policy: Crypto
+- domain_suffix:
+    match: bml.info
+    policy: Crypto
+- domain_suffix:
+    match: bmwweb.solutions
+    policy: Crypto
+- domain_suffix:
+    match: bnappweb.black
+    policy: Crypto
+- domain_suffix:
+    match: bnbchain.org
+    policy: Crypto
+- domain_suffix:
+    match: bnbstatic.com
+    policy: Crypto
+- domain_suffix:
+    match: bntrace.com
+    policy: Crypto
+- domain_suffix:
+    match: braintreegateway.com
+    policy: Crypto
+- domain_suffix:
+    match: braintreegateway.tv
+    policy: Crypto
+- domain_suffix:
+    match: braintreepayments.com
+    policy: Crypto
+- domain_suffix:
+    match: braintreepayments.info
+    policy: Crypto
+- domain_suffix:
+    match: braintreepayments.org
+    policy: Crypto
+- domain_suffix:
+    match: braintreepayments.tv
+    policy: Crypto
+- domain_suffix:
+    match: braintreepaymentsolutions.com
+    policy: Crypto
+- domain_suffix:
+    match: braintreeps.com
+    policy: Crypto
+- domain_suffix:
+    match: briantreepayments.net
+    policy: Crypto
+- domain_suffix:
+    match: briantreepayments.tv
+    policy: Crypto
+- domain_suffix:
+    match: bsappapi.cc
+    policy: Crypto
+- domain_suffix:
+    match: bsappapi.com
+    policy: Crypto
+- domain_suffix:
+    match: bscdnweb.com
+    policy: Crypto
+- domain_suffix:
+    match: btcbox.co.jp
+    policy: Crypto
+- domain_suffix:
+    match: buyfast-paysmart.net
+    policy: Crypto
+- domain_suffix:
+    match: byabcde.com
+    policy: Crypto
+- domain_suffix:
+    match: byapis.com
+    policy: Crypto
+- domain_suffix:
+    match: byapps.net
+    policy: Crypto
+- domain_suffix:
+    match: bybdc6.com
+    policy: Crypto
+- domain_suffix:
+    match: bybit-global.com
+    policy: Crypto
+- domain_suffix:
+    match: bybit.biz
+    policy: Crypto
+- domain_suffix:
+    match: bybit.cloud
+    policy: Crypto
+- domain_suffix:
+    match: bybit.com
+    policy: Crypto
+- domain_suffix:
+    match: bybitglobal.com
+    policy: Crypto
+- domain_suffix:
+    match: bycbe.com
+    policy: Crypto
+- domain_suffix:
+    match: bycsi.com
+    policy: Crypto
+- domain_suffix:
+    match: byd3c3.com
+    policy: Crypto
+- domain_suffix:
+    match: bymj.io
+    policy: Crypto
+- domain_suffix:
+    match: bytick.com
+    policy: Crypto
+- domain_suffix:
+    match: card.io
+    policy: Crypto
+- domain_suffix:
+    match: cash2.com
+    policy: Crypto
+- domain_suffix:
+    match: cashify.com
+    policy: Crypto
+- domain_suffix:
+    match: cashify.net
+    policy: Crypto
+- domain_suffix:
+    match: cex.io
+    policy: Crypto
+- domain_suffix:
+    match: chainid.network
+    policy: Crypto
+- domain_suffix:
+    match: clearpool.finance
+    policy: Crypto
+- domain_suffix:
+    match: coinalyze.net
+    policy: Crypto
+- domain_suffix:
+    match: coinbase.com
+    policy: Crypto
+- domain_suffix:
+    match: coindesk.com
+    policy: Crypto
+- domain_suffix:
+    match: coingate.com
+    policy: Crypto
+- domain_suffix:
+    match: coingecko.com
+    policy: Crypto
+- domain_suffix:
+    match: coinglass.com
+    policy: Crypto
+- domain_suffix:
+    match: coinmap.org
+    policy: Crypto
+- domain_suffix:
+    match: coinmarketcap.com
+    policy: Crypto
+- domain_suffix:
+    match: coinone.co.kr
+    policy: Crypto
+- domain_suffix:
+    match: coinonecore.com
+    policy: Crypto
+- domain_suffix:
+    match: coinonecorp.com
+    policy: Crypto
+- domain_suffix:
+    match: coredao.org
+    policy: Crypto
+- domain_suffix:
+    match: crypto.com
+    policy: Crypto
+- domain_suffix:
+    match: cryptocompare.com
+    policy: Crypto
+- domain_suffix:
+    match: cryptomus.com
+    policy: Crypto
+- domain_suffix:
+    match: curve.fi
+    policy: Crypto
+- domain_suffix:
+    match: cyberx.com
+    policy: Crypto
+- domain_suffix:
+    match: debank.com
+    policy: Crypto
+- domain_suffix:
+    match: deribit.com
+    policy: Crypto
+- domain_suffix:
+    match: devcon.org
+    policy: Crypto
+- domain_suffix:
+    match: devtools-paypal.com
+    policy: Crypto
+- domain_suffix:
+    match: dogecoin.com
+    policy: Crypto
+- domain_suffix:
+    match: drpc.org
+    policy: Crypto
+- domain_suffix:
+    match: dydx.exchange
+    policy: Crypto
+- domain_suffix:
+    match: ethereum.foundation
+    policy: Crypto
+- domain_suffix:
+    match: ethereum.org
+    policy: Crypto
+- domain_suffix:
+    match: etherscan.io
+    policy: Crypto
+- domain_suffix:
+    match: experiencebillmelater.com
+    policy: Crypto
+- domain_suffix:
+    match: fantom.foundation
+    policy: Crypto
+- domain_suffix:
+    match: fantom.network
+    policy: Crypto
+- domain_suffix:
+    match: ffbbbdc6d3c353211fe2ba39c9f744cd.com
+    policy: Crypto
+- domain_suffix:
+    match: fiat24.com
+    policy: Crypto
+- domain_suffix:
+    match: filipino-music.net
+    policy: Crypto
+- domain_suffix:
+    match: flare.network
+    policy: Crypto
+- domain_suffix:
+    match: fundingrates.xyz
+    policy: Crypto
+- domain_suffix:
+    match: fundpaypal.com
+    policy: Crypto
+- domain_suffix:
+    match: gate.io
+    policy: Crypto
+- domain_suffix:
+    match: gatedata.org
+    policy: Crypto
+- domain_suffix:
+    match: gateimg.com
+    policy: Crypto
+- domain_suffix:
+    match: gateio.live
+    policy: Crypto
+- domain_suffix:
+    match: gateio.services
+    policy: Crypto
+- domain_suffix:
+    match: gemini.com
+    policy: Crypto
+- domain_suffix:
+    match: getbraintree.com
+    policy: Crypto
+- domain_suffix:
+    match: gmgn.ai
+    policy: Crypto
+- domain_suffix:
+    match: gmoney.org
+    policy: Crypto
+- domain_suffix:
+    match: guardarian.com
+    policy: Crypto
+- domain_suffix:
+    match: hashflow.com
+    policy: Crypto
+- domain_suffix:
+    match: hbabit.com
+    policy: Crypto
+- domain_suffix:
+    match: hbfile.net
+    policy: Crypto
+- domain_suffix:
+    match: htx.com
+    policy: Crypto
+- domain_suffix:
+    match: huobi.com
+    policy: Crypto
+- domain_suffix:
+    match: huobi.me
+    policy: Crypto
+- domain_suffix:
+    match: huobi.pro
+    policy: Crypto
+- domain_suffix:
+    match: huobi.sc
+    policy: Crypto
+- domain_suffix:
+    match: huobiasia.vip
+    policy: Crypto
+- domain_suffix:
+    match: huobigroup.com
+    policy: Crypto
+- domain_suffix:
+    match: huobitoken.com
+    policy: Crypto
+- domain_suffix:
+    match: hyperliquid.xyz
+    policy: Crypto
+- domain_suffix:
+    match: i-o-u.info
+    policy: Crypto
+- domain_suffix:
+    match: infura.io
+    policy: Crypto
+- domain_suffix:
+    match: invity.io
+    policy: Crypto
+- domain_suffix:
+    match: isafepal.com
+    policy: Crypto
+- domain_suffix:
+    match: kraken.com
+    policy: Crypto
+- domain_suffix:
+    match: kraken.onl
+    policy: Crypto
+- domain_suffix:
+    match: krakenjs.com
+    policy: Crypto
+- domain_suffix:
+    match: kucoin.com
+    policy: Crypto
+- domain_suffix:
+    match: kucoin.plus
+    policy: Crypto
+- domain_suffix:
+    match: lighter.exchange
+    policy: Crypto
+- domain_suffix:
+    match: lighter.xyz
+    policy: Crypto
+- domain_suffix:
+    match: loanbuilder.com
+    policy: Crypto
+- domain_suffix:
+    match: localbitcoins.com
+    policy: Crypto
+- domain_suffix:
+    match: localbitcoinschain.com
+    policy: Crypto
+- domain_suffix:
+    match: login-paypal.com
+    policy: Crypto
+- domain_suffix:
+    match: login-paypal.info
+    policy: Crypto
+- domain_suffix:
+    match: maple.finance
+    policy: Crypto
+- domain_suffix:
+    match: megaeth.com
+    policy: Crypto
+- domain_suffix:
+    match: merkl.xyz
+    policy: Crypto
+- domain_suffix:
+    match: metalpha.finance
+    policy: Crypto
+- domain_suffix:
+    match: metamask.io
+    policy: Crypto
+- domain_suffix:
+    match: mexc.co
+    policy: Crypto
+- domain_suffix:
+    match: mexc.com
+    policy: Crypto
+- domain_suffix:
+    match: mexcsensors.com
+    policy: Crypto
+- domain_suffix:
+    match: mytokenapi.com
+    policy: Crypto
+- domain_suffix:
+    match: mywaytopay.info
+    policy: Crypto
+- domain_suffix:
+    match: mywaytopay.net
+    policy: Crypto
+- domain_suffix:
+    match: nexo.com
+    policy: Crypto
+- domain_suffix:
+    match: nexo.io
+    policy: Crypto
+- domain_suffix:
+    match: nftstatic.com
+    policy: Crypto
+- domain_suffix:
+    match: nodereal.io
+    policy: Crypto
+- domain_suffix:
+    match: oasis.io
+    policy: Crypto
+- domain_suffix:
+    match: okex.com
+    policy: Crypto
+- domain_suffix:
+    match: oklink.com
+    policy: Crypto
+- domain_suffix:
+    match: okx-dns.com
+    policy: Crypto
+- domain_suffix:
+    match: okx-dns1.com
+    policy: Crypto
+- domain_suffix:
+    match: okx-dns2.com
+    policy: Crypto
+- domain_suffix:
+    match: okx.ac
+    policy: Crypto
+- domain_suffix:
+    match: okx.cab
+    policy: Crypto
+- domain_suffix:
+    match: okx.com
+    policy: Crypto
+- domain_suffix:
+    match: okx.com.cdn.cloudflare.net
+    policy: Crypto
+- domain_suffix:
+    match: onekey-asset.com
+    policy: Crypto
+- domain_suffix:
+    match: onekey.so
+    policy: Crypto
+- domain_suffix:
+    match: onekeycn.com
+    policy: Crypto
+- domain_suffix:
+    match: onfinality.io
+    policy: Crypto
+- domain_suffix:
+    match: opensea.io
+    policy: Crypto
+- domain_suffix:
+    match: osl.com
+    policy: Crypto
+- domain_suffix:
+    match: pa9pal.com
+    policy: Crypto
+- domain_suffix:
+    match: paaypal.com
+    policy: Crypto
+- domain_suffix:
+    match: paily.net
+    policy: Crypto
+- domain_suffix:
+    match: paily.org
+    policy: Crypto
+- domain_suffix:
+    match: paipal.com
+    policy: Crypto
+- domain_suffix:
+    match: pavpal.com
+    policy: Crypto
+- domain_suffix:
+    match: paxful.com
+    policy: Crypto
+- domain_suffix:
+    match: paydiant.com
+    policy: Crypto
+- domain_suffix:
+    match: paylike.com
+    policy: Crypto
+- domain_suffix:
+    match: paypa1.com
+    policy: Crypto
+- domain_suffix:
+    match: paypa1.org
+    policy: Crypto
+- domain_suffix:
+    match: paypaal.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-activate.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-activate.info
+    policy: Crypto
+- domain_suffix:
+    match: paypal-activate.org
+    policy: Crypto
+- domain_suffix:
+    match: paypal-apac.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-apps.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-biz.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-brandcentral.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-business.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-business.net
+    policy: Crypto
+- domain_suffix:
+    match: paypal-business.org
+    policy: Crypto
+- domain_suffix:
+    match: paypal-cardcash.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-cash.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-center.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-center.info
+    policy: Crypto
+- domain_suffix:
+    match: paypal-center.net
+    policy: Crypto
+- domain_suffix:
+    match: paypal-center.org
+    policy: Crypto
+- domain_suffix:
+    match: paypal-communication.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-communications.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-communications.net
+    policy: Crypto
+- domain_suffix:
+    match: paypal-community.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-community.net
+    policy: Crypto
+- domain_suffix:
+    match: paypal-comunidad.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-corp.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-database.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-database.us
+    policy: Crypto
+- domain_suffix:
+    match: paypal-donations.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-dynamic.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-engineering.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-europe.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-excelinvoicing.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-exchanges.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-forward.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-galactic.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-gift.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-gifts.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-gpplus.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-here.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-hrsystem.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-innovationlab.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-integration.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-japan.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-knowledge.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-labs.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-latam.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-learning.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-login.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-login.info
+    policy: Crypto
+- domain_suffix:
+    match: paypal-login.org
+    policy: Crypto
+- domain_suffix:
+    match: paypal-login.us
+    policy: Crypto
+- domain_suffix:
+    match: paypal-luxury.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-mainstreet.net
+    policy: Crypto
+- domain_suffix:
+    match: paypal-marketing.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-media.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-merchantloyalty.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-mobilemoney.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-network.org
+    policy: Crypto
+- domain_suffix:
+    match: paypal-notice.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-notify.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-online.info
+    policy: Crypto
+- domain_suffix:
+    match: paypal-online.net
+    policy: Crypto
+- domain_suffix:
+    match: paypal-online.org
+    policy: Crypto
+- domain_suffix:
+    match: paypal-optimizer.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-pages.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-photocard.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-plaza.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-portal.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-prepagata.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-prepagata.net
+    policy: Crypto
+- domain_suffix:
+    match: paypal-prepaid.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-profile.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-proserv.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-qrshopping.org
+    policy: Crypto
+- domain_suffix:
+    match: paypal-recargacelular.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-redeem.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-referral.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-retail.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-scoop.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-search.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-secure.net
+    policy: Crypto
+- domain_suffix:
+    match: paypal-secure.org
+    policy: Crypto
+- domain_suffix:
+    match: paypal-security.net
+    policy: Crypto
+- domain_suffix:
+    match: paypal-security.org
+    policy: Crypto
+- domain_suffix:
+    match: paypal-service.org
+    policy: Crypto
+- domain_suffix:
+    match: paypal-signin.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-signin.us
+    policy: Crypto
+- domain_suffix:
+    match: paypal-special.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-specialoffers.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-sptam.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-status.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-support.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-survey.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-survey.org
+    policy: Crypto
+- domain_suffix:
+    match: paypal-team.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal-viewpoints.net
+    policy: Crypto
+- domain_suffix:
+    match: paypal.ca
+    policy: Crypto
+- domain_suffix:
+    match: paypal.com
+    policy: Crypto
+- domain_suffix:
+    match: paypal.com.cn
+    policy: Crypto
+- domain_suffix:
+    match: paypal.com.hk
+    policy: Crypto
+- domain_suffix:
+    match: paypal.com.sg
+    policy: Crypto
+- domain_suffix:
+    match: paypal.hk
+    policy: Crypto
+- domain_suffix:
+    match: paypal.info
+    policy: Crypto
+- domain_suffix:
+    match: paypal.jp
+    policy: Crypto
+- domain_suffix:
+    match: paypal.me
+    policy: Crypto
+- domain_suffix:
+    match: paypal.net.cn
+    policy: Crypto
+- domain_suffix:
+    match: paypal.org.cn
+    policy: Crypto
+- domain_suffix:
+    match: paypal.so
+    policy: Crypto
+- domain_suffix:
+    match: paypal.us
+    policy: Crypto
+- domain_suffix:
+    match: paypalbeacon.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalbenefits.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalbrasil.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalcommunity.cn
+    policy: Crypto
+- domain_suffix:
+    match: paypalcommunity.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalcommunity.net
+    policy: Crypto
+- domain_suffix:
+    match: paypalcommunity.org
+    policy: Crypto
+- domain_suffix:
+    match: paypalcorp.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalcredit.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalcreditcard.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalgivingfund.org
+    policy: Crypto
+- domain_suffix:
+    match: paypalhere.cn
+    policy: Crypto
+- domain_suffix:
+    match: paypalhere.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalhere.com.cn
+    policy: Crypto
+- domain_suffix:
+    match: paypalhere.info
+    policy: Crypto
+- domain_suffix:
+    match: paypalhere.net
+    policy: Crypto
+- domain_suffix:
+    match: paypalhere.org
+    policy: Crypto
+- domain_suffix:
+    match: paypalhere.tv
+    policy: Crypto
+- domain_suffix:
+    match: paypali.net
+    policy: Crypto
+- domain_suffix:
+    match: paypalinc.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalindia.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalinsuranceservices.org
+    policy: Crypto
+- domain_suffix:
+    match: paypall.com
+    policy: Crypto
+- domain_suffix:
+    match: paypallabs.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalme.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalnet.net
+    policy: Crypto
+- domain_suffix:
+    match: paypalnet.org
+    policy: Crypto
+- domain_suffix:
+    match: paypalnetwork.info
+    policy: Crypto
+- domain_suffix:
+    match: paypalnetwork.net
+    policy: Crypto
+- domain_suffix:
+    match: paypalnetwork.org
+    policy: Crypto
+- domain_suffix:
+    match: paypalobjects.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalonline.net
+    policy: Crypto
+- domain_suffix:
+    match: paypalonline.org
+    policy: Crypto
+- domain_suffix:
+    match: paypalprepagata.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalprepagata.net
+    policy: Crypto
+- domain_suffix:
+    match: paypalservice.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalshopping.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalshopping.net
+    policy: Crypto
+- domain_suffix:
+    match: paypalsurvey.com
+    policy: Crypto
+- domain_suffix:
+    match: paypalx.com
+    policy: Crypto
+- domain_suffix:
+    match: paypaly.com
+    policy: Crypto
+- domain_suffix:
+    match: payppal.com
+    policy: Crypto
+- domain_suffix:
+    match: payypal.com
+    policy: Crypto
+- domain_suffix:
+    match: pdncommunity.com
+    policy: Crypto
+- domain_suffix:
+    match: pod-15-sunco-ws.zendesk.com
+    policy: Crypto
+- domain_suffix:
+    match: polymarket.com
+    policy: Crypto
+- domain_suffix:
+    match: pp-soc.com
+    policy: Crypto
+- domain_suffix:
+    match: ppaypal.com
+    policy: Crypto
+- domain_suffix:
+    match: pppds.com
+    policy: Crypto
+- domain_suffix:
+    match: probit.com
+    policy: Crypto
+- domain_suffix:
+    match: pypl.com
+    policy: Crypto
+- domain_suffix:
+    match: pypl.info
+    policy: Crypto
+- domain_suffix:
+    match: pypl.net
+    policy: Crypto
+- domain_suffix:
+    match: pypl.tv
+    policy: Crypto
+- domain_suffix:
+    match: redotpay.com
+    policy: Crypto
+- domain_suffix:
+    match: redotpay.zendesk.com
+    policy: Crypto
+- domain_suffix:
+    match: ripple.com
+    policy: Crypto
+- domain_suffix:
+    match: rp-static-apne1.s3.ap-northeast-1.amazonaws.com
+    policy: Crypto
+- domain_suffix:
+    match: rsk.co
+    policy: Crypto
+- domain_suffix:
+    match: s-xoom.com
+    policy: Crypto
+- domain_suffix:
+    match: saasexch.cc
+    policy: Crypto
+- domain_suffix:
+    match: saasexch.co
+    policy: Crypto
+- domain_suffix:
+    match: saasexch.com
+    policy: Crypto
+- domain_suffix:
+    match: saasexch.info
+    policy: Crypto
+- domain_suffix:
+    match: saasexch.io
+    policy: Crypto
+- domain_suffix:
+    match: safepal.com
+    policy: Crypto
+- domain_suffix:
+    match: satoshilabs.com
+    policy: Crypto
+- domain_suffix:
+    match: secure-paypal.info
+    policy: Crypto
+- domain_suffix:
+    match: securepaypal.info
+    policy: Crypto
+- domain_suffix:
+    match: simility.com
+    policy: Crypto
+- domain_suffix:
+    match: solidifi.app
+    policy: Crypto
+- domain_suffix:
+    match: sslpaypal.org
+    policy: Crypto
+- domain_suffix:
+    match: stealthex.io
+    policy: Crypto
+- domain_suffix:
+    match: straitsx.com
+    policy: Crypto
+- domain_suffix:
+    match: swiftbank.info
+    policy: Crypto
+- domain_suffix:
+    match: swiftbank.us
+    policy: Crypto
+- domain_suffix:
+    match: swiftcapital.com
+    policy: Crypto
+- domain_suffix:
+    match: swiftfinancial.com
+    policy: Crypto
+- domain_suffix:
+    match: swiftfinancial.info
+    policy: Crypto
+- domain_suffix:
+    match: swiftfinancial.net
+    policy: Crypto
+- domain_suffix:
+    match: taiko.xyz
+    policy: Crypto
+- domain_suffix:
+    match: theblock.co
+    policy: Crypto
+- domain_suffix:
+    match: thepaypalshop.com
+    policy: Crypto
+- domain_suffix:
+    match: theshoppingexpresslane.net
+    policy: Crypto
+- domain_suffix:
+    match: thirdweb.com
+    policy: Crypto
+- domain_suffix:
+    match: trezor.io
+    policy: Crypto
+- domain_suffix:
+    match: truefi.io
+    policy: Crypto
+- domain_suffix:
+    match: trustwallet.com
+    policy: Crypto
+- domain_suffix:
+    match: unisat.io
+    policy: Crypto
+- domain_suffix:
+    match: uniswap.org
+    policy: Crypto
+- domain_suffix:
+    match: upbit.com
+    policy: Crypto
+- domain_suffix:
+    match: venmo-touch.com
+    policy: Crypto
+- domain_suffix:
+    match: venmo.com
+    policy: Crypto
+- domain_suffix:
+    match: venmo.info
+    policy: Crypto
+- domain_suffix:
+    match: venmo.net
+    policy: Crypto
+- domain_suffix:
+    match: venmo.org
+    policy: Crypto
+- domain_suffix:
+    match: walletconnect.com
+    policy: Crypto
+- domain_suffix:
+    match: walletconnect.org
+    policy: Crypto
+- domain_suffix:
+    match: web3modal.org
+    policy: Crypto
+- domain_suffix:
+    match: webmoneyinfo.com
+    policy: Crypto
+- domain_suffix:
+    match: wintermute.com
+    policy: Crypto
+- domain_suffix:
+    match: wiremoneytoirelandwithxoomeasierandcheaper.com
+    policy: Crypto
+- domain_suffix:
+    match: wisecoin.com
+    policy: Crypto
+- domain_suffix:
+    match: wiseid.com
+    policy: Crypto
+- domain_suffix:
+    match: wisekey.com
+    policy: Crypto
+- domain_suffix:
+    match: wisekey.com.hk
+    policy: Crypto
+- domain_suffix:
+    match: wsot2022.com
+    policy: Crypto
+- domain_suffix:
+    match: www-paypal.info
+    policy: Crypto
+- domain_suffix:
+    match: www-paypal.us
+    policy: Crypto
+- domain_suffix:
+    match: wwwxoom.com
+    policy: Crypto
+- domain_suffix:
+    match: wynd.network
+    policy: Crypto
+- domain_suffix:
+    match: wyndlabs.ai
+    policy: Crypto
+- domain_suffix:
+    match: xhpjc6-cdn-settings.appsflyersdk.com
+    policy: Crypto
+- domain_suffix:
+    match: xlayer.tech
+    policy: Crypto
+- domain_suffix:
+    match: xn--bnq297cix3a.cn
+    policy: Crypto
+- domain_suffix:
+    match: xoom-experience.com
+    policy: Crypto
+- domain_suffix:
+    match: xoom.com
+    policy: Crypto
+- domain_suffix:
+    match: xoom.io
+    policy: Crypto
+- domain_suffix:
+    match: xoom.net.cn
+    policy: Crypto
+- domain_suffix:
+    match: xoom.us
+    policy: Crypto
+- domain_suffix:
+    match: xoomcom.com
+    policy: Crypto
+- domain_suffix:
+    match: yingwangtech.cloud
+    policy: Crypto
+- domain_suffix:
+    match: zapper.fi
+    policy: Crypto
+- domain_suffix:
+    match: zb.app
+    policy: Crypto
+- domain_suffix:
+    match: zb.com
+    policy: Crypto
+- domain_suffix:
+    match: zb.io
+    policy: Crypto
+- domain_suffix:
+    match: zb.live
+    policy: Crypto
+- domain_suffix:
+    match: zklighter.elliot.ai
+    policy: Crypto
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Bahamut.yaml
+    policy: Streaming
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Netflix.yaml
+    policy: Streaming
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Disney.yaml
+    policy: Streaming
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/PrimeVideo.yaml
+    policy: Streaming
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/HBO.yaml
+    policy: Streaming
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Proxy.yaml
+    policy: Global
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/AppleServers.yaml
+    policy: HongKong
+- rule_set:
+    match: https://github.com/Repcz/Tool/raw/X/Egern/Rules/Lan.yaml
+    policy: DIRECT
+- geoip:
+    match: CN
+    policy: DIRECT
+- default:
+    policy: Final
+mitm:
+  enabled: true
+modules:
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/广告平台拦截器.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/拦截HTTPDNS.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/高德地图去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/闲鱼去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/酷安去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/知乎去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/滴滴出行去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/微博轻享版去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/微信小程序去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/微信公众号去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/小红书去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/什么值得买去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/QingRex/LoonKissSurge/refs/heads/main/Surge/Beta/IT之家去广告.beta.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/fmz200/wool_scripts/refs/heads/main/Surge/module/XWebAds.module
+  enabled: true
+- url: https://raw.githubusercontent.com/Keywos/rule/main/script/wy/wy.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/Maasea/sgmodule/master/YouTube.Enhance.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/ConnersHua/RuleGo/master/Surge/Module/Block/Advertising.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/githubdulong/Script/master/Surge/jd_price2.sgmodule
+  enabled: true
+- url: https://github.com/chavyleung/scripts/raw/master/box/rewrite/boxjs.rewrite.surge.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/release/surge/module/bilibili.sgmodule
+  enabled: true
+- url: https://raw.githubusercontent.com/xream/scripts/main/surge/modules/network-info/network-info-lite.sgmodule
+  enabled: false
+- url: https://raw.githubusercontent.com/001ProMax/Surge/main/Module/AD/Spotify.sgmodule
+  enabled: false
+- name: SubStore
+  url: https://raw.githubusercontent.com/sub-store-org/Sub-Store/refs/heads/master/config/Egern.yaml
+  enabled: false
